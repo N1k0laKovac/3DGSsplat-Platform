@@ -1,0 +1,153 @@
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.request-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.request-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.request-header a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.request-status {
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.request-status.pending { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.request-status.approved { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.request-status.rejected { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+.request-message, .request-reply {
+  font-size: 14px;
+  color: var(--text);
+  margin: 4px 0;
+  font-style: italic;
+}
+
+.request-time {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.request-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.approve-btn {
+  padding: 6px 16px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.reject-btn {
+  padding: 6px 16px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.cancel-btn {
+  padding: 6px 16px;
+  background: var(--code-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.no-requests {
+  text-align: center;
+  color: var(--text);
+  padding: 20px;
+  font-size: 14px;
+}
+
+.access-granted {
+  display: inline-block;
+  padding: 6px 14px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.access-pending {
+  display: inline-block;
+  padding: 6px 14px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.access-rejected {
+  font-size: 14px;
+}
+
+.access-rejected span {
+  color: #ef4444;
+}
+
+.access-rejected p {
+  color: var(--text);
+  font-size: 13px;
+  margin: 4px 0 8px;
+}
+
+.request-access-btn {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.request-form {
+  margin-top: 8px;
+}
+
+.request-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-size: 13px;
+  resize: vertical;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.request-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}

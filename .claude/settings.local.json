@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /d/SS/back -maxdepth 3 -not -path */node_modules/* -type d)",
+      "Bash(mkdir:*)",
+      "Bash(npx nest:*)",
+      "Bash(mysql:*)",
+      "Bash(1:*)",
+      "WebSearch"
+    ]
+  }
+}
