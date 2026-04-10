@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToMany } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToMany, CreateDateColumn } from 'typeorm';
 import { Asset } from './asset.entity';
 
 @Entity('tags')
@@ -11,4 +11,7 @@ export class Tag {
 
   @ManyToMany(() => Asset, asset => asset.tags)
   assets: Asset[];
+
+  @CreateDateColumn()
+  created_at: Date;
 }

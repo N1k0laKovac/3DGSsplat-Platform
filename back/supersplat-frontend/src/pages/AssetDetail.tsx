@@ -41,6 +41,13 @@ export default function AssetDetail() {
   const [showApplyDialog, setShowApplyDialog] = useState(false);
   const [applyMessage, setApplyMessage] = useState('');
   const [applying, setApplying] = useState(false);
+  const [showReportDialog, setShowReportDialog] = useState(false);
+  const [reportReason, setReportReason] = useState('inappropriate');
+  const [reportDesc, setReportDesc] = useState('');
+  const [reporting, setReporting] = useState(false);
+  const [avgRating, setAvgRating] = useState({ average: 0, count: 0 });
+  const [myRating, setMyRating] = useState<number>(0);
+  const [hoverRating, setHoverRating] = useState(0);
 
   const isOwner = user?.id === asset?.uploader?.id;
   const isAdmin = user?.role === 'admin';
@@ -55,12 +62,15 @@ export default function AssetDetail() {
     try {
       const res = await api.get(`/assets/${id}`);
       setAsset(res.data);
+
+      // 加载评分
+      api.get(`/ratings/${id}/average`).then(r => setAvgRating(r.data)).catch(() => {});
+
       if (isAuthenticated) {
         const promises: Promise<any>[] = [
           api.get(`/likes/${id}/status`),
           api.get(`/favorites/${id}/status`),
         ];
-        // 非公开素材查询访问权限
         if (!res.data.is_public) {
           promises.push(api.get(`/access-requests/status/${id}`));
         }
@@ -70,6 +80,9 @@ export default function AssetDetail() {
         if (results[2]) {
           setAccessStatus(results[2].data);
         }
+
+        // 加载我的评分
+        api.get(`/ratings/${id}/my`).then(r => { if (r.data.rating) setMyRating(r.data.rating.score); }).catch(() => {});
       }
     } catch (err) {
       console.error(err);
@@ -138,6 +151,31 @@ export default function AssetDetail() {
     }
   };
 
+  const handleReport = async () => {
+    if (!isAuthenticated) { navigate('/login'); return; }
+    setReporting(true);
+    try {
+      await api.post('/reports', { asset_id: parseInt(id!), reason: reportReason, description: reportDesc || undefined });
+      setShowReportDialog(false);
+      setReportDesc('');
+      alert('举报已提交，管理员将尽快处理');
+    } catch (err: any) {
+      alert(err.response?.data?.message || '举报失败');
+    } finally {
+      setReporting(false);
+    }
+  };
+
+  const handleRate = async (score: number) => {
+    if (!isAuthenticated) { navigate('/login'); return; }
+    try {
+      await api.post(`/ratings/${id}`, { score });
+      setMyRating(score);
+      const res = await api.get(`/ratings/${id}/average`);
+      setAvgRating(res.data);
+    } catch (err) { console.error(err); }
+  };
+
   const formatSize = (bytes: number) => {
     if (!bytes) return '未知';
     if (bytes < 1024) return bytes + ' B';
@@ -197,6 +235,33 @@ export default function AssetDetail() {
             </div>
           </div>
 
+          {/* 评分 */}
+          <div className="detail-rating">
+            <div className="rating-display">
+              <span className="rating-avg">{avgRating.average.toFixed(1)}</span>
+              <div className="rating-stars-display">
+                {[1,2,3,4,5].map(s => (
+                  <span key={s} className={`star-display ${s <= Math.round(avgRating.average) ? 'filled' : ''}`}>★</span>
+                ))}
+              </div>
+              <span className="rating-count">({avgRating.count} 人评分)</span>
+            </div>
+            <div className="rating-input">
+              <span className="rating-label">你的评分:</span>
+              <div className="rating-stars">
+                {[1,2,3,4,5].map(s => (
+                  <span
+                    key={s}
+                    className={`star ${s <= (hoverRating || myRating) ? 'active' : ''}`}
+                    onClick={() => handleRate(s)}
+                    onMouseEnter={() => setHoverRating(s)}
+                    onMouseLeave={() => setHoverRating(0)}
+                  >★</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {asset.tags?.length > 0 && (
             <div className="detail-tags">
               {asset.tags.map(tag => (
@@ -232,6 +297,13 @@ export default function AssetDetail() {
                   <button className="action-button" onClick={() => setShowApplyDialog(true)}>重新申请</button>
                 </div>
               )}
+              {accessStatus.hasRequested && accessStatus.status === 'revoked' && (
+                <div className="access-status rejected">
+                  <span>授权已被撤销</span>
+                  {accessStatus.reply && <p className="reject-reason">原因: {accessStatus.reply}</p>}
+                  <button className="action-button" onClick={() => setShowApplyDialog(true)}>重新申请</button>
+                </div>
+              )}
               {!accessStatus.hasRequested && !accessStatus.hasAccess && (
                 <button className="action-button request-access-btn" onClick={() => setShowApplyDialog(true)}>
                   申请访问权限
@@ -250,6 +322,13 @@ export default function AssetDetail() {
           {(isOwner || isAdmin) && (
             <div className="detail-manage">
               <button className="manage-btn delete" onClick={handleDelete}>删除素材</button>
+            </div>
+          )}
+
+          {/* 举报按钮 */}
+          {isAuthenticated && !isOwner && (
+            <div className="report-section">
+              <button className="report-btn" onClick={() => setShowReportDialog(true)}>举报此素材</button>
             </div>
           )}
         </div>
@@ -273,6 +352,39 @@ export default function AssetDetail() {
                 {applying ? '提交中...' : '提交申请'}
               </button>
               <button className="dialog-btn cancel" onClick={() => setShowApplyDialog(false)}>取消</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 举报弹窗 */}
+      {showReportDialog && (
+        <div className="dialog-overlay" onClick={() => setShowReportDialog(false)}>
+          <div className="dialog-box" onClick={e => e.stopPropagation()}>
+            <h3>举报素材</h3>
+            <p className="dialog-desc">请选择举报原因，管理员会尽快处理。</p>
+            <select
+              value={reportReason}
+              onChange={e => setReportReason(e.target.value)}
+              className="dialog-select"
+            >
+              <option value="inappropriate">内容不当</option>
+              <option value="copyright">版权侵犯</option>
+              <option value="spam">垃圾内容</option>
+              <option value="other">其他</option>
+            </select>
+            <textarea
+              placeholder="补充说明（可选）..."
+              value={reportDesc}
+              onChange={e => setReportDesc(e.target.value)}
+              rows={3}
+              className="dialog-textarea"
+            />
+            <div className="dialog-actions">
+              <button className="dialog-btn confirm" onClick={handleReport} disabled={reporting}>
+                {reporting ? '提交中...' : '提交举报'}
+              </button>
+              <button className="dialog-btn cancel" onClick={() => setShowReportDialog(false)}>取消</button>
             </div>
           </div>
         </div>

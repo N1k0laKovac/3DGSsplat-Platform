@@ -195,3 +195,59 @@
   .section { padding: 24px 16px; }
   .assets-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 }
+
+/* 系统公告 */
+.announcements-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.announcement-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid;
+}
+
+.announcement-bar.info {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: var(--text-h);
+}
+
+.announcement-bar.warning {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.2);
+  color: var(--text-h);
+}
+
+.announcement-bar.update {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.2);
+  color: var(--text-h);
+}
+
+.announcement-bar.maintenance {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: var(--text-h);
+}
+
+.ann-bar-content {
+  flex: 1;
+  color: var(--text);
+}
+
+.ann-bar-time {
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ann-pin-icon {
+  font-size: 12px;
+}

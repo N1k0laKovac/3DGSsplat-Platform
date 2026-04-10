@@ -13,9 +13,26 @@ interface AssetCardProps {
   uploader?: { id: number; username: string };
   tags?: { id: number; name: string }[];
   upload_time: string;
+  accessStatus?: string; // 'public' | 'owner' | 'approved' | 'pending' | 'revoked' | 'none'
 }
 
-export default function AssetCard({ id, name, thumbnail_path, description, like_count, view_count, is_public, uploader, tags }: AssetCardProps) {
+export default function AssetCard({ id, name, thumbnail_path, description, like_count, view_count, is_public, uploader, tags, accessStatus }: AssetCardProps) {
+  const getBadge = () => {
+    if (is_public !== false) return null;
+    // 非公开素材根据授权状态显示不同badge
+    switch (accessStatus) {
+      case 'owner':
+      case 'approved':
+        return <div className="private-badge authorized">已授权</div>;
+      case 'pending':
+        return <div className="private-badge pending-badge">审核中</div>;
+      case 'revoked':
+        return <div className="private-badge revoked-badge">已撤销</div>;
+      default:
+        return <div className="private-badge">需申请</div>;
+    }
+  };
+
   return (
     <Link to={`/asset/${id}`} className="asset-card">
       <div className="asset-thumb">
@@ -26,9 +43,7 @@ export default function AssetCard({ id, name, thumbnail_path, description, like_
             <span>3D</span>
           </div>
         )}
-        {is_public === false && (
-          <div className="private-badge">需申请</div>
-        )}
+        {getBadge()}
       </div>
       <div className="asset-info">
         <h3 className="asset-name">{name}</h3>

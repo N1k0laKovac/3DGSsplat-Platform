@@ -29,12 +29,13 @@ export class TagsService {
     return tags;
   }
 
-  async getPopular(limit = 20) {
+  async getPopular(limit = 5) {
     return this.tagRepository
       .createQueryBuilder('tag')
       .leftJoin('tag.assets', 'asset')
       .addSelect('COUNT(asset.id)', 'assetCount')
       .groupBy('tag.id')
+      .having('COUNT(asset.id) > 0')
       .orderBy('assetCount', 'DESC')
       .limit(limit)
       .getRawAndEntities()

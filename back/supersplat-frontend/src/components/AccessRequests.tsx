@@ -11,6 +11,7 @@ interface AccessRequestData {
   message: string | null;
   reply: string | null;
   created_at: string;
+  updated_at: string;
 }
 
 // 发布者视角 - 待审核的申请列表
@@ -63,6 +64,74 @@ export function PendingRequests() {
   );
 }
 
+// 发布者视角 - 已授权列表（可撤销）
+export function ApprovedRequests() {
+  const [requests, setRequests] = useState<AccessRequestData[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [revokeId, setRevokeId] = useState<number | null>(null);
+  const [revokeReason, setRevokeReason] = useState('');
+
+  useEffect(() => { fetchRequests(); }, []);
+
+  const fetchRequests = async () => {
+    try {
+      const res = await api.get('/access-requests/approved');
+      setRequests(res.data);
+    } catch (err) { console.error(err); }
+    finally { setLoading(false); }
+  };
+
+  const handleRevoke = async (requestId: number) => {
+    try {
+      await api.put(`/access-requests/${requestId}/revoke`, { reason: revokeReason || undefined });
+      setRevokeId(null);
+      setRevokeReason('');
+      fetchRequests();
+    } catch (err: any) {
+      alert(err.response?.data?.message || '撤销失败');
+    }
+  };
+
+  if (loading) return <div className="home-loading"><div className="spinner"></div></div>;
+  if (requests.length === 0) return <p className="no-requests">没有已授权的记录</p>;
+
+  return (
+    <div className="requests-list">
+      {requests.map(req => (
+        <div key={req.id} className="request-card approved-card">
+          <div className="request-header">
+            <strong>{req.requester.username}</strong>
+            <span> 已获授权访问 </span>
+            <a href={`/asset/${req.asset.id}`}>{req.asset.name}</a>
+            <span className="request-status approved">已授权</span>
+          </div>
+          <span className="request-time">授权时间: {new Date(req.updated_at || req.created_at).toLocaleDateString()}</span>
+
+          {revokeId === req.id ? (
+            <div className="revoke-form">
+              <input
+                type="text"
+                placeholder="撤销原因（可选）..."
+                value={revokeReason}
+                onChange={(e) => setRevokeReason(e.target.value)}
+                className="revoke-input"
+              />
+              <div className="request-actions">
+                <button className="reject-btn" onClick={() => handleRevoke(req.id)}>确认撤销</button>
+                <button className="cancel-btn" onClick={() => { setRevokeId(null); setRevokeReason(''); }}>取消</button>
+              </div>
+            </div>
+          ) : (
+            <div className="request-actions">
+              <button className="revoke-btn" onClick={() => setRevokeId(req.id)}>撤销授权</button>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // 用户视角 - 我提交的申请列表
 export function MyRequests() {
   const [requests, setRequests] = useState<AccessRequestData[]>([]);
@@ -78,8 +147,8 @@ export function MyRequests() {
   if (loading) return <div className="home-loading"><div className="spinner"></div></div>;
   if (requests.length === 0) return <p className="no-requests">没有提交过申请</p>;
 
-  const statusLabel: Record<string, string> = { pending: '审核中', approved: '已通过', rejected: '已拒绝' };
-  const statusClass: Record<string, string> = { pending: 'pending', approved: 'approved', rejected: 'rejected' };
+  const statusLabel: Record<string, string> = { pending: '审核中', approved: '已通过', rejected: '已拒绝', revoked: '已撤销' };
+  const statusClass: Record<string, string> = { pending: 'pending', approved: 'approved', rejected: 'rejected', revoked: 'revoked' };
 
   return (
     <div className="requests-list">
@@ -87,7 +156,7 @@ export function MyRequests() {
         <div key={req.id} className="request-card">
           <div className="request-header">
             <a href={`/asset/${req.asset?.id}`}>{req.asset?.name}</a>
-            <span className={`request-status ${statusClass[req.status]}`}>{statusLabel[req.status]}</span>
+            <span className={`request-status ${statusClass[req.status] || ''}`}>{statusLabel[req.status] || req.status}</span>
           </div>
           {req.message && <p className="request-message">我的申请: "{req.message}"</p>}
           {req.reply && <p className="request-reply">回复: "{req.reply}"</p>}
@@ -134,10 +203,10 @@ export function AccessRequestButton({ assetId, isOwner }: { assetId: number; isO
     return <span className="access-pending">申请审核中...</span>;
   }
 
-  if (status.hasRequested && status.status === 'rejected') {
+  if (status.hasRequested && (status.status === 'rejected' || status.status === 'revoked')) {
     return (
       <div className="access-rejected">
-        <span>申请被拒绝</span>
+        <span>{status.status === 'revoked' ? '授权已被撤销' : '申请被拒绝'}</span>
         {status.reply && <p>原因: {status.reply}</p>}
         <button className="action-button" onClick={() => setShowForm(true)}>重新申请</button>
       </div>

@@ -4,6 +4,8 @@ import { Repository } from 'typeorm';
 import { Asset } from '../entities/asset.entity';
 import { User } from '../entities/user.entity';
 import { Tag } from '../entities/tag.entity';
+import { ViewHistory } from '../entities/view-history.entity';
+import { DownloadHistory } from '../entities/download-history.entity';
 import { CreateAssetDto } from './dto/create-asset.dto';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -15,6 +17,10 @@ export class AssetsService {
     private assetRepository: Repository<Asset>,
     @InjectRepository(Tag)
     private tagRepository: Repository<Tag>,
+    @InjectRepository(ViewHistory)
+    private viewHistoryRepo: Repository<ViewHistory>,
+    @InjectRepository(DownloadHistory)
+    private downloadHistoryRepo: Repository<DownloadHistory>,
   ) {}
 
   async create(file: Express.Multer.File, createAssetDto: CreateAssetDto, user: User) {
@@ -27,10 +33,9 @@ export class AssetsService {
     const filename = `${Date.now()}-${file.originalname}`;
     const filePath = path.join(uploadDir, filename);
 
-    // 保存 .ply 文件
     fs.writeFileSync(filePath, file.buffer);
 
-    // 生成 SVG 占位缩略图（基于文件名生成独特的颜色渐变）
+    // 生成 SVG 占位缩略图
     const svgThumbnailFilename = `${Date.now()}-thumb.svg`;
     const svgThumbnailPath = path.join(thumbnailDir, svgThumbnailFilename);
     const hue = Math.abs(createAssetDto.name.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)) % 360;
@@ -162,7 +167,7 @@ export class AssetsService {
     return { items, total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
-  async findOne(id: number) {
+  async findOne(id: number, userId?: number) {
     const asset = await this.assetRepository.findOne({
       where: { id },
       relations: ['uploader', 'tags'],
@@ -172,6 +177,14 @@ export class AssetsService {
     // 增加浏览量
     await this.assetRepository.increment({ id }, 'view_count', 1);
     asset.view_count += 1;
+
+    // 记录浏览历史
+    if (userId) {
+      this.viewHistoryRepo.save(this.viewHistoryRepo.create({
+        user_id: userId,
+        asset_id: id,
+      })).catch(() => {});
+    }
 
     return asset;
   }
@@ -184,7 +197,6 @@ export class AssetsService {
       throw new ForbiddenException('无权删除此素材');
     }
 
-    // 删除实际文件
     if (fs.existsSync(asset.file_path)) fs.unlinkSync(asset.file_path);
 
     return this.assetRepository.delete(id);
@@ -202,11 +214,17 @@ export class AssetsService {
     return this.assetRepository.findOne({ where: { id }, relations: ['uploader', 'tags'] });
   }
 
-  async download(id: number) {
+  async download(id: number, userId?: number) {
     const asset = await this.assetRepository.findOne({ where: { id } });
     if (!asset) throw new NotFoundException('素材不存在');
 
     await this.assetRepository.increment({ id }, 'download_count', 1);
+
+    // 记录下载历史
+    this.downloadHistoryRepo.save(this.downloadHistoryRepo.create({
+      user_id: userId || null,
+      asset_id: id,
+    })).catch(() => {});
 
     return asset;
   }
@@ -225,5 +243,29 @@ export class AssetsService {
       order: { upload_time: 'DESC' },
       take: limit,
     });
+  }
+
+  // 用户浏览历史
+  async getViewHistory(userId: number, page = 1, limit = 20) {
+    const [items, total] = await this.viewHistoryRepo.findAndCount({
+      where: { user_id: userId },
+      relations: ['asset', 'asset.uploader', 'asset.tags'],
+      order: { viewed_at: 'DESC' },
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+    return { items, total, page, totalPages: Math.ceil(total / limit) };
+  }
+
+  // 用户下载历史
+  async getDownloadHistory(userId: number, page = 1, limit = 20) {
+    const [items, total] = await this.downloadHistoryRepo.findAndCount({
+      where: { user_id: userId },
+      relations: ['asset', 'asset.uploader', 'asset.tags'],
+      order: { downloaded_at: 'DESC' },
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+    return { items, total, page, totalPages: Math.ceil(total / limit) };
   }
 }

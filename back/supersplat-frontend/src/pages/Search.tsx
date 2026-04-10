@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import api from '../utils/api';
+import { useAuth } from '../contexts/AuthContext';
 import AssetCard from '../components/AssetCard';
 import Pagination from '../components/Pagination';
 import './Search.css';
@@ -8,6 +9,7 @@ import './Search.css';
 interface Asset {
   id: number; name: string; thumbnail_path: string; description: string;
   like_count: number; view_count: number; download_count: number;
+  is_public: boolean;
   uploader: { id: number; username: string };
   tags: { id: number; name: string }[];
   upload_time: string;
@@ -26,11 +28,13 @@ const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 export default function Search() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { isAuthenticated } = useAuth();
   const [assets, setAssets] = useState<Asset[]>([]);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [tags, setTags] = useState<{ id: number; name: string }[]>([]);
   const [loading, setLoading] = useState(true);
+  const [accessMap, setAccessMap] = useState<Record<number, string>>({});
 
   const q = searchParams.get('q') || '';
   const tag = searchParams.get('tag') || '';
@@ -45,10 +49,24 @@ export default function Search() {
   useEffect(() => {
     setLoading(true);
     api.get('/assets', { params: { search: q || undefined, tag: tag || undefined, letter: letter || undefined, sort, page, limit: 20 } })
-      .then(res => {
-        setAssets(res.data.items);
+      .then(async (res) => {
+        const items = res.data.items;
+        setAssets(items);
         setTotal(res.data.total);
         setTotalPages(res.data.totalPages);
+
+        // 批量查询非公开素材的授权状态
+        if (isAuthenticated) {
+          const privateIds = items.filter((a: Asset) => !a.is_public).map((a: Asset) => a.id);
+          if (privateIds.length > 0) {
+            try {
+              const accessRes = await api.post('/access-requests/batch-check', { asset_ids: privateIds });
+              setAccessMap(accessRes.data);
+            } catch { /* ignore */ }
+          } else {
+            setAccessMap({});
+          }
+        }
       })
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -121,7 +139,9 @@ export default function Search() {
         ) : assets.length > 0 ? (
           <>
             <div className="assets-grid">
-              {assets.map(asset => <AssetCard key={asset.id} {...asset} />)}
+              {assets.map(asset => (
+                <AssetCard key={asset.id} {...asset} accessStatus={accessMap[asset.id]} />
+              ))}
             </div>
             <Pagination page={page} totalPages={totalPages} onPageChange={(p) => updateParam('page', String(p))} />
           </>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../utils/api';
+import { useAuth } from '../contexts/AuthContext';
 import AssetCard from '../components/AssetCard';
 import './Home.css';
 
@@ -12,6 +13,7 @@ interface Asset {
   like_count: number;
   view_count: number;
   download_count: number;
+  is_public: boolean;
   uploader: { id: number; username: string };
   tags: { id: number; name: string }[];
   upload_time: string;
@@ -24,10 +26,13 @@ interface TagItem {
 }
 
 export default function Home() {
+  const { isAuthenticated } = useAuth();
   const [hotAssets, setHotAssets] = useState<Asset[]>([]);
   const [recentAssets, setRecentAssets] = useState<Asset[]>([]);
   const [popularTags, setPopularTags] = useState<TagItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [accessMap, setAccessMap] = useState<Record<number, string>>({});
+  const [announcements, setAnnouncements] = useState<any[]>([]);
 
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -35,11 +40,28 @@ export default function Home() {
     Promise.all([
       api.get('/assets/hot?limit=8'),
       api.get('/assets/recent?limit=12'),
-      api.get('/tags/popular?limit=15'),
-    ]).then(([hotRes, recentRes, tagsRes]) => {
-      setHotAssets(hotRes.data);
-      setRecentAssets(recentRes.data);
+      api.get('/tags/popular?limit=5'),
+      api.get('/announcements').catch(() => ({ data: [] })),
+    ]).then(async ([hotRes, recentRes, tagsRes, annRes]) => {
+      const hot = hotRes.data;
+      const recent = recentRes.data;
+      setHotAssets(hot);
+      setRecentAssets(recent);
       setPopularTags(tagsRes.data);
+      setAnnouncements(annRes.data);
+
+      // 批量查询非公开素材授权状态
+      if (isAuthenticated) {
+        const allAssets = [...hot, ...recent];
+        const privateIds = allAssets.filter((a: Asset) => !a.is_public).map((a: Asset) => a.id);
+        const uniqueIds = [...new Set(privateIds)];
+        if (uniqueIds.length > 0) {
+          try {
+            const accessRes = await api.post('/access-requests/batch-check', { asset_ids: uniqueIds });
+            setAccessMap(accessRes.data);
+          } catch { /* ignore */ }
+        }
+      }
     }).catch(console.error).finally(() => setLoading(false));
   }, []);
 
@@ -65,6 +87,21 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 系统公告 */}
+      {announcements.length > 0 && (
+        <section className="section announcements-section">
+          {announcements.map((ann: any) => (
+            <div key={ann.id} className={`announcement-bar ${ann.type}`}>
+              {ann.is_pinned && <span className="ann-pin-icon">📌</span>}
+              <span className="ann-bar-type">{ann.type === 'warning' ? '⚠️' : ann.type === 'maintenance' ? '🔧' : ann.type === 'update' ? '🆕' : '📢'}</span>
+              <strong>{ann.title}</strong>
+              <span className="ann-bar-content">{ann.content}</span>
+              <span className="ann-bar-time">{new Date(ann.created_at).toLocaleDateString()}</span>
+            </div>
+          ))}
+        </section>
+      )}
 
       {/* 热门标签 */}
       {popularTags.length > 0 && (
@@ -101,7 +138,7 @@ export default function Home() {
           </div>
           <div className="assets-grid">
             {hotAssets.map(asset => (
-              <AssetCard key={asset.id} {...asset} />
+              <AssetCard key={asset.id} {...asset} accessStatus={accessMap[asset.id]} />
             ))}
           </div>
         </section>
@@ -116,7 +153,7 @@ export default function Home() {
           </div>
           <div className="assets-grid">
             {recentAssets.map(asset => (
-              <AssetCard key={asset.id} {...asset} />
+              <AssetCard key={asset.id} {...asset} accessStatus={accessMap[asset.id]} />
             ))}
           </div>
         </section>

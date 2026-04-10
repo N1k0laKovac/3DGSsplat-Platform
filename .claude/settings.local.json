@@ -6,7 +6,8 @@
       "Bash(npx nest:*)",
       "Bash(mysql:*)",
       "Bash(1:*)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(npx tsc:*)"
     ]
   }
 }

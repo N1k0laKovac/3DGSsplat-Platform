@@ -12,6 +12,7 @@ import Editor from './pages/Editor';
 import Profile from './pages/Profile';
 import Favorites from './pages/Favorites';
 import AdminPanel from './pages/AdminPanel';
+import NotificationCenter from './pages/NotificationCenter';
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
               <Route path="/user/:id" element={<Profile />} />
               <Route path="/favorites" element={<Favorites />} />
               <Route path="/admin" element={<AdminPanel />} />
+              <Route path="/notifications" element={<NotificationCenter />} />
             </Routes>
           </main>
           <Footer />

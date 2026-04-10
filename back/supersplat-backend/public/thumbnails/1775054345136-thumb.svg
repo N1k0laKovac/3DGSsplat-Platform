@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:hsl(194,70%,20%)"/>
+      <stop offset="100%" style="stop-color:hsl(254,60%,35%)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="35%">
+      <stop offset="0%" style="stop-color:hsl(194,80%,65%);stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:hsl(194,80%,65%);stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <ellipse cx="256" cy="230" rx="120" ry="120" fill="url(#glow)"/>
+  <g transform="translate(256,230)" fill="none" stroke="hsl(194,80%,75%)" stroke-width="1.5" opacity="0.5">
+    <circle cx="75.4" cy="-18.5" r="3.1" fill="hsl(199.12003868708632,70%,70%)" stroke="none" opacity="0.46"/>
+    <circle cx="-71.1" cy="-6.3" r="2.0" fill="hsl(218.68405547543563,70%,70%)" stroke="none" opacity="0.36"/>
+    <circle cx="2.9" cy="-29.6" r="2.2" fill="hsl(216.91862921636155,70%,70%)" stroke="none" opacity="0.78"/>
+    <circle cx="28.1" cy="-22.5" r="3.6" fill="hsl(200.81917631622767,70%,70%)" stroke="none" opacity="0.61"/>
+    <circle cx="80.9" cy="-23.6" r="1.7" fill="hsl(216.04921364193004,70%,70%)" stroke="none" opacity="0.77"/>
+    <circle cx="-30.8" cy="-6.6" r="3.3" fill="hsl(201.10727062446486,70%,70%)" stroke="none" opacity="0.71"/>
+    <circle cx="-23.2" cy="47.7" r="1.8" fill="hsl(209.39073688995973,70%,70%)" stroke="none" opacity="0.54"/>
+    <circle cx="17.4" cy="-38.6" r="3.2" fill="hsl(203.88761767180986,70%,70%)" stroke="none" opacity="0.72"/>
+    <circle cx="44.8" cy="1.4" r="1.5" fill="hsl(233.7756144509883,70%,70%)" stroke="none" opacity="0.42"/>
+    <circle cx="79.0" cy="-19.1" r="4.0" fill="hsl(212.63066219318858,70%,70%)" stroke="none" opacity="0.94"/>
+    <circle cx="-35.4" cy="39.5" r="2.8" fill="hsl(227.17551148526596,70%,70%)" stroke="none" opacity="0.68"/>
+    <circle cx="105.1" cy="-19.2" r="2.7" fill="hsl(207.01262380411112,70%,70%)" stroke="none" opacity="0.98"/>
+    <circle cx="-120.3" cy="2.1" r="3.7" fill="hsl(214.3655791993071,70%,70%)" stroke="none" opacity="0.61"/>
+    <circle cx="-2.1" cy="-68.1" r="1.6" fill="hsl(210.5802947237976,70%,70%)" stroke="none" opacity="0.97"/>
+    <circle cx="-12.1" cy="79.8" r="4.0" fill="hsl(202.08371772390737,70%,70%)" stroke="none" opacity="0.83"/>
+    <circle cx="68.1" cy="-49.8" r="2.3" fill="hsl(206.17522977950097,70%,70%)" stroke="none" opacity="0.75"/>
+    <circle cx="16.8" cy="42.1" r="2.7" fill="hsl(200.43785464279958,70%,70%)" stroke="none" opacity="0.42"/>
+    <circle cx="23.6" cy="-70.8" r="2.8" fill="hsl(208.33844739939005,70%,70%)" stroke="none" opacity="0.34"/>
+    <circle cx="71.1" cy="-31.2" r="2.9" fill="hsl(198.6187316639082,70%,70%)" stroke="none" opacity="0.31"/>
+    <circle cx="-31.3" cy="-1.3" r="3.7" fill="hsl(198.65378276334582,70%,70%)" stroke="none" opacity="0.59"/>
+    <circle cx="57.0" cy="-2.7" r="3.3" fill="hsl(218.346056464022,70%,70%)" stroke="none" opacity="0.79"/>
+    <circle cx="-55.4" cy="-10.4" r="1.7" fill="hsl(232.43354012629277,70%,70%)" stroke="none" opacity="0.40"/>
+    <circle cx="-24.4" cy="59.8" r="3.3" fill="hsl(201.00681965872084,70%,70%)" stroke="none" opacity="0.89"/>
+    <circle cx="19.1" cy="-69.4" r="3.4" fill="hsl(200.61893590713646,70%,70%)" stroke="none" opacity="0.41"/>
+    <circle cx="-96.5" cy="26.4" r="3.2" fill="hsl(194.98487382168497,70%,70%)" stroke="none" opacity="0.41"/>
+    <circle cx="-23.4" cy="-16.1" r="3.7" fill="hsl(226.01190078843268,70%,70%)" stroke="none" opacity="0.57"/>
+    <circle cx="17.7" cy="-102.9" r="2.3" fill="hsl(220.48790947684157,70%,70%)" stroke="none" opacity="0.96"/>
+    <circle cx="-43.5" cy="21.7" r="3.8" fill="hsl(198.46280369427419,70%,70%)" stroke="none" opacity="0.96"/>
+    <circle cx="25.5" cy="-55.9" r="3.4" fill="hsl(216.263875982861,70%,70%)" stroke="none" opacity="0.63"/>
+    <circle cx="32.9" cy="45.3" r="3.6" fill="hsl(211.18953571843892,70%,70%)" stroke="none" opacity="0.45"/>
+    <circle cx="-13.7" cy="-39.4" r="2.5" fill="hsl(230.51449503013947,70%,70%)" stroke="none" opacity="0.50"/>
+    <circle cx="-13.6" cy="67.0" r="1.8" fill="hsl(228.20033492214856,70%,70%)" stroke="none" opacity="0.78"/>
+    <circle cx="-6.9" cy="34.2" r="4.0" fill="hsl(227.86571421946914,70%,70%)" stroke="none" opacity="0.35"/>
+    <circle cx="20.8" cy="-33.5" r="3.1" fill="hsl(213.82584901584738,70%,70%)" stroke="none" opacity="0.64"/>
+    <circle cx="-45.5" cy="-43.2" r="3.9" fill="hsl(197.34872981681232,70%,70%)" stroke="none" opacity="1.00"/>
+    <circle cx="-94.1" cy="19.4" r="2.8" fill="hsl(200.9564061388689,70%,70%)" stroke="none" opacity="0.84"/>
+    <circle cx="19.2" cy="-48.5" r="2.9" fill="hsl(213.33961653710597,70%,70%)" stroke="none" opacity="0.96"/>
+    <circle cx="23.2" cy="48.4" r="1.1" fill="hsl(205.36530442685455,70%,70%)" stroke="none" opacity="0.81"/>
+    <circle cx="10.9" cy="66.8" r="2.5" fill="hsl(214.26423672094546,70%,70%)" stroke="none" opacity="0.94"/>
+    <circle cx="40.8" cy="-96.9" r="2.9" fill="hsl(209.15652761670665,70%,70%)" stroke="none" opacity="0.67"/>
+  </g>
+  <text x="256" y="400" text-anchor="middle" fill="hsl(194,60%,80%)" font-family="system-ui,sans-serif" font-size="28" font-weight="600" opacity="0.9">3DGS</text>
+  <text x="256" y="440" text-anchor="middle" fill="hsl(194,40%,65%)" font-family="system-ui,sans-serif" font-size="16" opacity="0.7">point_cloud(1).ply</text>
+</svg>

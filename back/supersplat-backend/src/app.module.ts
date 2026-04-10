@@ -11,6 +11,11 @@ import { FavoritesModule } from './favorites/favorites.module';
 import { UsersModule } from './users/users.module';
 import { AdminModule } from './admin/admin.module';
 import { AccessRequestsModule } from './access-requests/access-requests.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { FollowsModule } from './follows/follows.module';
+import { RatingsModule } from './ratings/ratings.module';
+import { ReportsModule } from './reports/reports.module';
+import { AnnouncementsModule } from './announcements/announcements.module';
 import { User } from './entities/user.entity';
 import { Asset } from './entities/asset.entity';
 import { Comment } from './entities/comment.entity';
@@ -18,6 +23,13 @@ import { Like } from './entities/like.entity';
 import { Tag } from './entities/tag.entity';
 import { Favorite } from './entities/favorite.entity';
 import { AccessRequest } from './entities/access-request.entity';
+import { Notification } from './entities/notification.entity';
+import { ViewHistory } from './entities/view-history.entity';
+import { DownloadHistory } from './entities/download-history.entity';
+import { Report } from './entities/report.entity';
+import { UserFollow } from './entities/user-follow.entity';
+import { AssetRating } from './entities/asset-rating.entity';
+import { Announcement } from './entities/announcement.entity';
 
 @Module({
   imports: [
@@ -36,13 +48,12 @@ import { AccessRequest } from './entities/access-request.entity';
         username: configService.get<string>('DB_USERNAME'),
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_DATABASE'),
-        entities: [User, Asset, Comment, Like, Tag, Favorite, AccessRequest],
+        entities: [User, Asset, Comment, Like, Tag, Favorite, AccessRequest, Notification, ViewHistory, DownloadHistory, Report, UserFollow, AssetRating, Announcement],
         synchronize: true,
         autoLoadEntities: true,
       }),
     }),
 
-    // 全局 JWT 模块 - 使用 registerAsync 确保 .env 已加载
     JwtModule.registerAsync({
       global: true,
       imports: [ConfigModule],
@@ -64,6 +75,11 @@ import { AccessRequest } from './entities/access-request.entity';
     UsersModule,
     AdminModule,
     AccessRequestsModule,
+    NotificationsModule,
+    FollowsModule,
+    RatingsModule,
+    ReportsModule,
+    AnnouncementsModule,
   ],
 })
 export class AppModule {}

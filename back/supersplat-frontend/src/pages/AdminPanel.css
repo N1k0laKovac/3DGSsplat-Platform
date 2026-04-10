@@ -163,3 +163,233 @@
   .recent-section { grid-column: span 1; }
   .admin-table { font-size: 12px; }
 }
+
+/* 举报管理 */
+.reports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.report-card.pending { border-left: 3px solid #f59e0b; }
+.report-card.resolved { border-left: 3px solid #10b981; }
+.report-card.dismissed { border-left: 3px solid #6b7280; }
+
+.report-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.report-status-badge {
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.report-status-badge.pending { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.report-status-badge.resolved { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.report-status-badge.dismissed { background: rgba(107, 114, 128, 0.15); color: #6b7280; }
+
+.report-reason-badge {
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.report-time {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.report-body {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.report-body p {
+  margin: 4px 0;
+  color: var(--text);
+}
+
+.report-body a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.report-handle-form {
+  margin-top: 10px;
+}
+
+.handle-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+}
+
+.report-handle-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.resolve-btn { color: #10b981 !important; border-color: #10b981 !important; }
+.resolve-btn:hover { background: #10b981 !important; color: white !important; }
+.dismiss-btn { color: #6b7280 !important; border-color: #6b7280 !important; }
+.delete-asset-btn { color: #ef4444 !important; border-color: #ef4444 !important; }
+.delete-asset-btn:hover { background: #ef4444 !important; color: white !important; }
+
+/* 公告管理 */
+.add-ann-btn {
+  margin-bottom: 16px;
+  background: var(--accent) !important;
+  color: white !important;
+  border-color: var(--accent) !important;
+  padding: 8px 20px !important;
+}
+
+.ann-form {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  margin-bottom: 20px;
+}
+
+.ann-form h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.ann-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+}
+
+.ann-form-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.ann-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ann-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ann-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ann-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.ann-card.inactive {
+  opacity: 0.6;
+}
+
+.ann-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.ann-card-header h4 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-h);
+}
+
+.ann-pinned {
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.ann-type-badge {
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ann-type-badge.info { background: #dbeafe; color: #1d4ed8; }
+.ann-type-badge.warning { background: #fef3c7; color: #92400e; }
+.ann-type-badge.update { background: #d1fae5; color: #065f46; }
+.ann-type-badge.maintenance { background: #fee2e2; color: #991b1b; }
+
+.ann-time {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.ann-inactive-badge {
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  background: rgba(107, 114, 128, 0.15);
+  color: #6b7280;
+}
+
+.ann-content {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.ann-actions {
+  display: flex;
+  gap: 6px;
+}

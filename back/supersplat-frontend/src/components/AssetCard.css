@@ -42,6 +42,18 @@
   backdrop-filter: blur(4px);
 }
 
+.private-badge.authorized {
+  background: rgba(16, 185, 129, 0.9);
+}
+
+.private-badge.pending-badge {
+  background: rgba(59, 130, 246, 0.9);
+}
+
+.private-badge.revoked-badge {
+  background: rgba(239, 68, 68, 0.9);
+}
+
 .thumb-placeholder {
   width: 100%;
   height: 100%;

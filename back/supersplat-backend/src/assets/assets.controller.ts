@@ -1,6 +1,6 @@
-import { Controller, Get, Post, Put, Delete, Param, Query, Body, UseGuards, UseInterceptors, UploadedFile, Res } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Query, Body, UseGuards, UseInterceptors, UploadedFile, Res, Req } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { Response } from 'express';
+import { Response, Request } from 'express';
 import { AssetsService } from './assets.service';
 import { CreateAssetDto } from './dto/create-asset.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -15,7 +15,7 @@ export class AssetsController {
   @UseGuards(JwtAuthGuard)
   @Post('upload')
   @UseInterceptors(FileInterceptor('file', {
-    limits: { fileSize: 500 * 1024 * 1024 }, // 500MB
+    limits: { fileSize: 500 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
       const ext = path.extname(file.originalname).toLowerCase();
       if (['.ply', '.splat', '.spz', '.ksplat'].includes(ext)) {
@@ -30,11 +30,9 @@ export class AssetsController {
     @Body() createAssetDto: CreateAssetDto,
     @CurrentUser() user: User,
   ) {
-    // tags 可能从前端以逗号分隔字符串传入
     if (typeof createAssetDto.tags === 'string') {
       createAssetDto.tags = (createAssetDto.tags as string).split(',').map(t => t.trim()).filter(Boolean);
     }
-    // multipart/form-data 传的布尔值是字符串，手动转换
     if (typeof createAssetDto.is_public === 'string') {
       createAssetDto.is_public = createAssetDto.is_public === 'true';
     }
@@ -63,14 +61,30 @@ export class AssetsController {
     return this.assetsService.getRecentAssets(limit || 10);
   }
 
+  // 浏览历史
+  @UseGuards(JwtAuthGuard)
+  @Get('history/views')
+  async getViewHistory(@CurrentUser() user: User, @Query('page') page?: number) {
+    return this.assetsService.getViewHistory(user.id, page || 1);
+  }
+
+  // 下载历史
+  @UseGuards(JwtAuthGuard)
+  @Get('history/downloads')
+  async getDownloadHistory(@CurrentUser() user: User, @Query('page') page?: number) {
+    return this.assetsService.getDownloadHistory(user.id, page || 1);
+  }
+
   @Get(':id')
-  async findOne(@Param('id') id: number) {
-    return this.assetsService.findOne(id);
+  async findOne(@Param('id') id: number, @Req() req: Request) {
+    const user = (req as any).user;
+    return this.assetsService.findOne(id, user?.id);
   }
 
   @Get(':id/download')
-  async download(@Param('id') id: number, @Res() res: Response) {
-    const asset = await this.assetsService.download(id);
+  async download(@Param('id') id: number, @Res() res: Response, @Req() req: Request) {
+    const user = (req as any).user;
+    const asset = await this.assetsService.download(id, user?.id);
     res.download(path.resolve(asset.file_path), asset.filename);
   }
 

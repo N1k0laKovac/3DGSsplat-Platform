@@ -19,3 +19,9 @@ export class ReviewAccessRequestDto {
   @IsString()
   reply?: string;
 }
+
+export class RevokeAccessDto {
+  @IsOptional()
+  @IsString()
+  reason?: string;
+}
