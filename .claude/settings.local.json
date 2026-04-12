@@ -7,7 +7,15 @@
       "Bash(mysql:*)",
       "Bash(1:*)",
       "WebSearch",
-      "Bash(npx tsc:*)"
+      "Bash(npx tsc:*)",
+      "Bash(npx --yes @mermaid-js/mermaid-cli --version)",
+      "Bash(npm install:*)",
+      "Bash(xargs grep:*)",
+      "Bash(npx vite:*)",
+      "Bash(cp:*)",
+      "Bash(ln -s /d/SS/supersplat/dist /d/SS/back/supersplat-backend/public/editor)",
+      "Bash(node:*)",
+      "Bash(npm run:*)"
     ]
   }
 }

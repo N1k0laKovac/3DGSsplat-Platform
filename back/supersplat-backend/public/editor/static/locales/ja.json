@@ -23,6 +23,7 @@
     "menu.select.reset": "変更を全てリセット",
     "menu.select.duplicate": "複製",
     "menu.select.separate": "分離",
+    "menu.select.fill-hole": "Fill Hole",
     "menu.render": "レンダリング",
     "menu.render.image": "画像",
     "menu.render.video": "動画",

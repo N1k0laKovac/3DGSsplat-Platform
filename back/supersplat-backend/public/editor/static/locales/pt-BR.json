@@ -23,6 +23,7 @@
     "menu.select.reset": "Redefinir Splat",
     "menu.select.duplicate": "Duplicar",
     "menu.select.separate": "Separar",
+    "menu.select.fill-hole": "Fill Hole",
     "menu.render": "Renderizar",
     "menu.render.image": "Imagem",
     "menu.render.video": "Vídeo",

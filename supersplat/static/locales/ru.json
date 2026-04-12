@@ -23,6 +23,7 @@
     "menu.select.reset": "Сбросить Splat",
     "menu.select.duplicate": "Дублировать",
     "menu.select.separate": "Разделить",
+    "menu.select.fill-hole": "Fill Hole",
     "menu.render": "Рендеринг",
     "menu.render.image": "Изображение",
     "menu.render.video": "Видео",

@@ -253,6 +253,12 @@ class Menu extends Container {
             icon: createSvg(selectSeparate),
             isEnabled: () => events.invoke('selection.splats'),
             onSelect: () => events.fire('select.separate')
+        }, {
+            // separator
+        }, {
+            text: localize('menu.select.fill-hole'),
+            isEnabled: () => events.invoke('selection.splats'),
+            onSelect: () => events.fire('select.fillHole')
         }]);
 
         const renderMenuPanel = new MenuPanel([{

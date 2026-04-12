@@ -8,6 +8,7 @@ import { Events } from './events';
 import { MappedReadFileSystem } from './io';
 import { Scene } from './scene';
 import { Splat } from './splat';
+import { fillHole } from './fill-hole';
 import { serializePly } from './splat-serialize';
 
 const removeExtension = (filename: string) => {
@@ -542,6 +543,23 @@ const registerEditorEvents = (events: Events, editHistory: EditHistory, scene: S
 
     events.on('select.separate', async () => {
         await performSelectionFunc('separate');
+    });
+
+    events.on('select.fillHole', async () => {
+        const splats = selectedSplats();
+        if (splats.length === 0) return;
+
+        const splat = splats[0];
+        events.fire('startSpinner');
+
+        try {
+            const fillSplat = await fillHole(scene, splat);
+            if (fillSplat) {
+                editHistory.add(new AddSplatOp(scene, fillSplat));
+            }
+        } finally {
+            events.fire('stopSpinner');
+        }
     });
 
     events.on('scene.reset', () => {

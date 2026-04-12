@@ -27,8 +27,8 @@ async function bootstrap() {
     credentials: true,
   });
 
-  // SplatVerse 编辑器静态文件（需要在通用 public 之前注册，路径更具体优先）
-  app.useStaticAssets(join(__dirname, '..', 'public', 'editor'), { prefix: '/editor/' });
+  // SplatVerse 编辑器静态文件 — 直接指向 supersplat 构建产物，免去手动复制
+  app.useStaticAssets(join(__dirname, '..', '..', '..', 'supersplat', 'dist'), { prefix: '/editor/' });
 
   // 静态文件服务 - 缩略图和上传文件
   app.useStaticAssets(join(__dirname, '..', 'public'), { prefix: '/public/' });

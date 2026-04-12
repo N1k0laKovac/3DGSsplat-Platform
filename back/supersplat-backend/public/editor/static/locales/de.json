@@ -23,6 +23,7 @@
     "menu.select.reset": "Splats zurücksetzen",
     "menu.select.duplicate": "Duplizieren",
     "menu.select.separate": "Separieren",
+    "menu.select.fill-hole": "Fill Hole",
     "menu.render": "Rendern",
     "menu.render.image": "Bild",
     "menu.render.video": "Video",

@@ -23,6 +23,7 @@
     "menu.select.reset": "Splat 재설정",
     "menu.select.duplicate": "복제",
     "menu.select.separate": "분리",
+    "menu.select.fill-hole": "Fill Hole",
     "menu.render": "렌더링",
     "menu.render.image": "이미지",
     "menu.render.video": "비디오",

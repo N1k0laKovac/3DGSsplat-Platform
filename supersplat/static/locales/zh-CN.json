@@ -23,6 +23,7 @@
     "menu.select.reset": "重置 Splat",
     "menu.select.duplicate": "复制",
     "menu.select.separate": "分离",
+    "menu.select.fill-hole": "补洞填充",
     "menu.render": "渲染",
     "menu.render.image": "图像",
     "menu.render.video": "视频",
